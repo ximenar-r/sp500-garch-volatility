@@ -1,7 +1,0 @@
-Loss,Model A,Model B,Mean loss diff (A-B),DM stat,p-value,Lower loss,Significant at 5%
-MSE,GARCH,GJR-GARCH,-0.1184,-0.0756,0.9397,GARCH,no
-MSE,GARCH,Rolling 22-day,-5.684,-1.562,0.1183,GARCH,no
-MSE,GJR-GARCH,Rolling 22-day,-5.5655,-1.3522,0.1763,GJR-GARCH,no
-QLIKE,GARCH,GJR-GARCH,0.007,0.2459,0.8057,GJR-GARCH,no
-QLIKE,GARCH,Rolling 22-day,-0.1369,-4.2302,0.0,GARCH,yes
-QLIKE,GJR-GARCH,Rolling 22-day,-0.144,-3.4575,0.0005,GJR-GARCH,yes
