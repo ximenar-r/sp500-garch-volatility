@@ -83,8 +83,6 @@ QUARTO_PYTHON=.venv/bin/python quarto preview dashboard/index.qmd   # view local
 QUARTO_PYTHON=.venv/bin/python quarto publish gh-pages dashboard    # deploy to GitHub Pages (run once the repository is on GitHub)
 ```
 
-After publishing, put the resulting URL at the top of this README and in the GitHub repository's "About" box.
-
 ## 6. Folder structure
 
 ```
@@ -102,8 +100,3 @@ After publishing, put the resulting URL at the top of this README and in the Git
 ├── paper/                   the written paper (submitted PDF)
 └── dashboard/               Quarto dashboard (index.qmd, _quarto.yml)
 ```
-
-## 7. AI disclosure
-
-Claude (Anthropic) helped draft and debug the Python code and write the documentation. I ran all code on my own
-data and checked the results against the paper. Details are in the AI disclosure at the end of the paper.
