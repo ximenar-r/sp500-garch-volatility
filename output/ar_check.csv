@@ -1,0 +1,3 @@
+Model,AR(1) coefficient,AR(1) p-value,AIC,BIC
+Constant mean,,,13707.735,13740.5324
+AR(1) mean,-0.0549,0.0,13693.5334,13732.8892

@@ -1,0 +1,4 @@
+Model,Quantile q,Days outside,Share outside,Nominal
+"GARCH(1,1)-t",1.994,118,4.3%,5%
+"GJR-GARCH(1,1)-t",1.997,114,4.2%,5%
+Rolling 22-day variance,1.96,191,7.0%,5%

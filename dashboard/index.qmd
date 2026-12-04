@@ -1,0 +1,192 @@
+---
+title: "Conditional Volatility of the S&P 500"
+subtitle: "GARCH and GJR-GARCH, daily data Jan 2006 – Sep 2026 · Ximena Rios Romero · ECON 5311/5371, UTEP"
+format:
+  dashboard:
+    orientation: rows
+    nav-buttons:
+      - icon: github
+        href: https://github.com/ximenar-r/sp500-garch-volatility
+jupyter: python3
+execute:
+  echo: false
+  warning: false
+---
+
+```{python}
+#| label: setup
+# Loads the results saved by the scripts in code/ (paths are relative to this dashboard/ folder).
+from pathlib import Path
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from IPython.display import Markdown, Image, display
+
+ROOT = Path.cwd().parent if Path.cwd().name == "dashboard" else Path.cwd()
+OUT = ROOT / "output"
+CLEAN = ROOT / "data" / "clean" / "sp500_clean.csv"
+
+
+def table(df, **kw):
+    """Show a DataFrame as a clean Markdown table inside a dashboard card."""
+    display(Markdown(df.to_markdown(**kw)))
+
+
+gp = pd.read_csv(OUT / "garch_t_estimates_ar1.csv", index_col=0)
+jp = pd.read_csv(OUT / "gjr_garch_t_estimates_ar1.csv", index_col=0)
+fc = pd.read_csv(OUT / "forecasts_ar1.csv", index_col="Date", parse_dates=True)
+```
+
+# Series
+
+## Row {height=22%}
+
+```{python}
+#| component: valuebox
+#| title: "Sample"
+dict(icon="calendar3", color="primary", value="2006–2026")
+```
+
+```{python}
+#| component: valuebox
+#| title: "Daily log returns"
+dict(icon="graph-up", color="info", value="5,216")
+```
+
+```{python}
+#| component: valuebox
+#| title: "Excess kurtosis of returns"
+dict(icon="exclamation-triangle", color="warning", value="12.96")
+```
+
+## Row {height=78%}
+
+::: {.card title="Raw price and daily log returns"}
+```{python}
+if CLEAN.exists():
+    d = pd.read_csv(CLEAN, index_col="Date", parse_dates=True)
+    fig, ax = plt.subplots(2, 1, figsize=(9, 6.5), sharex=True)
+    ax[0].plot(d.index, d["Price"], color="steelblue", lw=1)
+    ax[0].set_title("S&P 500 closing price (index level)", fontsize=10)
+    ax[1].plot(d.index, d["ReturnPct"], color="darkred", lw=0.5)
+    ax[1].set_title("Daily log return (%)", fontsize=10)
+    for a_ in ax:
+        a_.grid(alpha=0.3)
+    plt.tight_layout()
+    plt.show()
+else:  # data/clean is created by code/01_download_clean_data.py; fall back to the saved figure
+    display(Image(filename=str(OUT / "sp500_price_and_returns.png")))
+```
+:::
+
+::: {.card title="Summary statistics"}
+Prices trend upward (non-stationary); returns fluctuate around zero with
+**negative skewness** and **very fat tails**, and large moves cluster in time –
+the features that motivate GARCH-type models.
+
+```{python}
+s = pd.read_csv(OUT / "summary_statistics.csv", index_col=0)
+s = s.loc[["mean", "std", "min", "max", "skew", "kurtosis"]].round(5)
+s.index = ["Mean", "Std. deviation", "Min", "Max", "Skewness", "Excess kurtosis"]
+table(s)
+```
+:::
+
+# Estimation
+
+## Row {height=24%}
+
+```{python}
+#| component: valuebox
+#| title: "Asymmetry γ (GJR-GARCH-t)"
+g = jp.loc["gamma[1]", "Coefficient"]
+dict(icon="arrow-down-circle", color="danger", value=f"{g:.4f}")
+```
+
+```{python}
+#| component: valuebox
+#| title: "Persistence α + β (GARCH-t)"
+pers = gp.loc["alpha[1]", "Coefficient"] + gp.loc["beta[1]", "Coefficient"]
+dict(icon="clock-history", color="primary", value=f"{pers:.3f}")
+```
+
+```{python}
+#| component: valuebox
+#| title: "LR test of γ = 0 (critical value 10.83)"
+dict(icon="clipboard-check", color="success", value="183.4")
+```
+
+## Row {height=76%}
+
+::: {.card title="Estimates with Student-t errors and AR(1) mean"}
+```{python}
+def fmt(df, name):
+    """Format each parameter as 'estimate (std. error)'; blank if the model does not have it."""
+    return df.apply(lambda r: f"{r['Coefficient']:.4f} ({r['Std. Error']:.4f})", axis=1).rename(name)
+
+
+t = pd.concat([fmt(gp, "GARCH(1,1)-t"), fmt(jp, "GJR-GARCH(1,1)-t")], axis=1).fillna("–")
+t.index = ["Constant", "AR(1) term φ", "ω", "α", "β", "ν (degrees of freedom)", "γ (asymmetry)"]
+table(t)
+display(Markdown("*Standard errors in parentheses.*"))
+```
+**Reading it:** after a negative shock the GJR model raises next-day variance by
+α + γ ≈ 0.23, but after a positive shock of the same size by only α ≈ 0 –
+bad news moves volatility far more than good news.
+:::
+
+::: {.card title="Ljung–Box diagnostics (p-values in the last two columns)"}
+```{python}
+lb = pd.read_csv(OUT / "ljung_box_ar1.csv")
+lb = lb.pivot(index="Series", columns="Lag", values=["Q-stat", "p-value"]).round(3)
+lb.columns = [f"{a} ({b} lags)" for a, b in lb.columns]
+table(lb)
+```
+Raw and squared returns are strongly autocorrelated (volatility clustering).
+After standardizing by the models, the squared residuals no longer reject
+at 5%, so the models capture the clustering.
+:::
+
+# Forecasts
+
+## Row {height=58%}
+
+::: {.card title="One-day-ahead volatility forecasts vs. |return|"}
+```{python}
+fig, ax = plt.subplots(figsize=(11, 4.2))
+ax.plot(fc.index, np.sqrt(fc["Rolling 22-day"]), color="grey", lw=0.8, label="Rolling 22-day")
+ax.plot(fc.index, np.sqrt(fc["GARCH"]), color="#1f77b4", lw=1, label="GARCH(1,1)-t")
+ax.plot(fc.index, np.sqrt(fc["GJR-GARCH"]), color="crimson", lw=1, label="GJR-GARCH(1,1)-t")
+ax.scatter(fc.index, np.sqrt(fc["Proxy (r^2)"]), s=3, color="black", alpha=0.3, label="|return| (realized proxy)")
+ax.set_ylabel("Daily volatility (%)")
+ax.grid(alpha=0.3)
+ax.legend(loc="upper left", fontsize=8)
+plt.tight_layout()
+plt.show()
+```
+:::
+
+## Row {height=42%}
+
+::: {.card title="Average forecast loss (lower is better)"}
+```{python}
+table(pd.read_csv(OUT / "forecast_losses_ar1.csv", index_col=0).round(4), floatfmt=".4f")
+```
+Under QLIKE the GJR-GARCH model is best; under MSE the two GARCH models are
+almost identical – a few extreme days in 2020 dominate the squared error.
+:::
+
+::: {.card title="Diebold–Mariano tests"}
+```{python}
+dm = pd.read_csv(OUT / "dm_tests_ar1.csv")
+dm["Comparison"] = dm["Model A"] + " vs. " + dm["Model B"]
+table(dm[["Loss", "Comparison", "DM stat", "p-value"]], index=False)
+```
+:::
+
+::: {.card title="95% interval coverage (nominal: 5% outside)"}
+```{python}
+cv = OUT / "interval_coverage.csv"
+table(pd.read_csv(cv), index=False) if cv.exists() else display(Markdown("Run `code/06_news_impact_and_intervals.py`."))
+```
+:::

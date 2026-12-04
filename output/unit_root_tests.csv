@@ -1,0 +1,8 @@
+Series,Test,Statistic,p-value,Lags,5% critical
+Price,ADF (c),2.663,0.9991,26,-2.862
+Price,ADF (ct),-0.102,0.993,26,-3.411
+Log return,ADF (c),-16.233,0.0,19,-2.862
+Log price,ADF (ct),-2.521,0.3175,20,-3.411
+Log price (diff),ADF (c),-16.233,0.0,19,-2.862
+Price,KPSS (c),10.218,0.01,43,0.463
+Log return,KPSS (c),0.211,0.1,25,0.463
