@@ -1,7 +1,7 @@
 # Conditional Volatility of the S&P 500: GARCH and GJR-GARCH
 
-**Author:** Ximena Rios Romero · ECON 5311/5371 Econometric Forecasting, UTEP · Fall 2026
-**Dashboard:** https://YOUR-USERNAME.github.io/YOUR-REPO/ *(replace after deploying, see "Dashboard" below)*
+**Author:** Ximena Rios Romero · ECON 5371 Econometric Forecasting, UTEP · Fall 2026
+**Dashboard:** https://ximenar-r.github.io/sp500-garch-volatility/ · **Repository:** https://github.com/ximenar-r/sp500-garch-volatility
 
 ## 1. What this project does
 
@@ -32,9 +32,10 @@ last decimals; the files committed in `data/raw/` and `output/` are the ones use
 ## 3. Software requirements
 
 * Python **3.10 or newer** (developed and tested with Python 3.13) — https://www.python.org/downloads/
-* Libraries (minimum versions in `requirements.txt`). Versions used to produce the results in the paper:
-  numpy 2.5.x, pandas 3.x, scipy 1.18.1, statsmodels 0.15.0, arch 9.0.0, matplotlib 3.11.2, yfinance 1.8.0
-  *(the final replication run on the author's computer used yfinance 1.7.0)*
+* Libraries (minimum versions in `requirements.txt`). Exact versions used for the final replication run
+  (macOS, installed automatically by `code/run_all.sh`): numpy 2.5.5, pandas 3.1.2, scipy 1.18.1,
+  statsmodels 0.15.0, arch 9.0.0, matplotlib 3.11.2, yfinance 1.8.0
+  *(the S&P 500 data in `data/raw/` was downloaded with yfinance 1.7.0 on 3 December 2026)*
 * [Quarto](https://quarto.org/docs/get-started/) 1.4 or newer (only for the dashboard)
 
 You do **not** need to install the libraries by hand: `code/run_all.sh` creates a private environment (`.venv/`)
