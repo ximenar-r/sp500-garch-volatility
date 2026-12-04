@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+output_selftest/
+.quarto/
+dashboard/index.html
+dashboard/index_files/
+dashboard/_site/
+.ipynb_checkpoints/
+.venv/
