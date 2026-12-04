@@ -39,12 +39,12 @@ fc = pd.read_csv(OUT / "forecasts_ar1.csv", index_col="Date", parse_dates=True)
 
 # Series
 
-## Row {height=22%}
+## Row {height=26%}
 
 ```{python}
 #| component: valuebox
-#| title: "Sample"
-dict(icon="calendar3", color="primary", value="2006–2026")
+#| title: "Sample: Jan 2006 – Sep 2026"
+dict(icon="calendar3", color="primary", value="20 yrs")
 ```
 
 ```{python}
@@ -59,7 +59,7 @@ dict(icon="graph-up", color="info", value="5,216")
 dict(icon="exclamation-triangle", color="warning", value="12.96")
 ```
 
-## Row {height=78%}
+## Row {height=74%}
 
 ::: {.card title="Raw price and daily log returns"}
 ```{python}
@@ -149,7 +149,7 @@ at 5%, so the models capture the clustering.
 
 # Forecasts
 
-## Row {height=58%}
+## Row {height=50%}
 
 ::: {.card title="One-day-ahead volatility forecasts vs. |return|"}
 ```{python}
@@ -161,19 +161,19 @@ ax.scatter(fc.index, np.sqrt(fc["Proxy (r^2)"]), s=3, color="black", alpha=0.3, 
 ax.set_ylabel("Daily volatility (%)")
 ax.grid(alpha=0.3)
 ax.legend(loc="upper left", fontsize=8)
+fig.set_size_inches(11, 3.6)
 plt.tight_layout()
 plt.show()
 ```
 :::
 
-## Row {height=42%}
+## Row {height=50%}
 
 ::: {.card title="Average forecast loss (lower is better)"}
 ```{python}
 table(pd.read_csv(OUT / "forecast_losses_ar1.csv", index_col=0).round(4), floatfmt=".4f")
 ```
-Under QLIKE the GJR-GARCH model is best; under MSE the two GARCH models are
-almost identical – a few extreme days in 2020 dominate the squared error.
+QLIKE favours GJR-GARCH; MSE is dominated by a few extreme 2020 days.
 :::
 
 ::: {.card title="Diebold–Mariano tests"}
