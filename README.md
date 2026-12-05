@@ -66,8 +66,8 @@ The scripts can also be run one by one with the Python from `.venv/` (`.venv/bin
 
 ## 5. Dashboard
 
-The Quarto dashboard (`dashboard/index.qmd`) shows the raw and transformed series, the main estimation results
-and diagnostics, and the forecasts. It reads the files in `output/` and `data/clean/`.
+The Quarto dashboard shows the raw and transformed series, the main estimation results
+and diagnostics, and the forecasts. 
 
 ## 6. Folder structure
 
