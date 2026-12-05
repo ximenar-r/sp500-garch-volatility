@@ -6,7 +6,7 @@
 ## 1. What this project does
 
 **Research question.** Does volatility of the S&P 500 rise more after market declines than after gains of the
-same size (the *leverage effect*), and does modelling that asymmetry improve one-day-ahead volatility forecasts?
+same size (the *leverage effect*)?
 
 I estimate a symmetric **GARCH(1,1)** and an asymmetric **GJR-GARCH(1,1)** model on daily S&P 500 log returns
 (January 2006 – September 2026, 5,216 returns), first with normal errors and then with Student-t errors and an
@@ -43,7 +43,7 @@ and installs everything it needs there, so it cannot clash with other Python ins
 
 ## 4. Step-by-step replication
 
-Open a terminal (macOS/Linux; on Windows use Git Bash or WSL), go to the repository folder and run:
+Open a terminal, go to the repository folder and run:
 
 ```bash
 bash code/run_all.sh
@@ -69,19 +69,10 @@ The scripts can also be run one by one with the Python from `.venv/` (`.venv/bin
 Step 4 can be checked quickly with `--selftest`, which runs on *simulated* data in a throw-away folder and never
 touches the real results. Step 6 needs the `_ar1` files from step 4b.
 
-**Troubleshooting.** `No module named ...` means the script was run with a different Python than the one in
-`.venv/`; use `bash code/run_all.sh` or `.venv/bin/python code/<script>.py`. If `python3` is older than 3.10, run
-`PYTHON=/path/to/python3.12 bash code/run_all.sh`.
-
 ## 5. Dashboard
 
 The Quarto dashboard (`dashboard/index.qmd`) shows the raw and transformed series, the main estimation results
 and diagnostics, and the forecasts. It reads the files in `output/` and `data/clean/`.
-
-```bash
-QUARTO_PYTHON=.venv/bin/python quarto preview dashboard/index.qmd   # view locally (after run_all.sh)
-QUARTO_PYTHON=.venv/bin/python quarto publish gh-pages dashboard    # deploy to GitHub Pages (run once the repository is on GitHub)
-```
 
 ## 6. Folder structure
 
@@ -97,6 +88,6 @@ QUARTO_PYTHON=.venv/bin/python quarto publish gh-pages dashboard    # deploy to 
 │   ├── 01_download_clean_data.py … 06_news_impact_and_intervals.py   analysis scripts, run in order
 │   └── run_all.sh           runs the whole pipeline
 ├── output/                  every table (CSV) and figure (PNG) produced by the code
-├── paper/                   the written paper (submitted PDF)
-└── dashboard/               Quarto dashboard (index.qmd, _quarto.yml)
+├── paper/                   the written paper
+└── dashboard/               Quarto dashboard 
 ```
