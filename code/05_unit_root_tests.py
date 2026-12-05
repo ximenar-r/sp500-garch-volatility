@@ -15,7 +15,7 @@ from statsmodels.tsa.stattools import adfuller, kpss
 
 from utils import OUT_DIR, RAW_FILE, ensure_dirs
 
-warnings.filterwarnings("ignore")   # statsmodels announces future API changes; they do not affect the numbers
+warnings.filterwarnings("ignore")   
 
 ensure_dirs()
 price = pd.read_csv(RAW_FILE, index_col=0, parse_dates=True)["Close"].dropna()   # full price series
