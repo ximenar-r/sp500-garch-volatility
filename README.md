@@ -14,7 +14,7 @@ AR(1) mean equation. I then compare the one-day-ahead variance forecasts of both
 22-day rolling-variance benchmark using MSE, QLIKE and Diebold–Mariano tests, and check the calibration of
 approximate 95% forecast intervals. The written paper is in `paper/`.
 
-**Main findings (all reproduced by the code below).** The asymmetry coefficient is positive and highly
+**Main findings** The asymmetry coefficient is positive and highly
 significant (γ ≈ 0.23 with t-errors); volatility is very persistent (α + β ≈ 0.996 in GARCH-t); GJR-GARCH has the
 lowest QLIKE loss, but its advantage over symmetric GARCH is not statistically significant; both GARCH models
 beat the rolling benchmark significantly under QLIKE.
