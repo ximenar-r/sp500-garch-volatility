@@ -74,7 +74,7 @@ def std_t_quantile(nu, level=0.975):
 models = {"GARCH(1,1)-t": ("GARCH", std_t_quantile(gp["nu"])),
           "GJR-GARCH(1,1)-t": ("GJR-GARCH", std_t_quantile(jp["nu"])),
           "Rolling 22-day variance": ("Rolling 22-day", 1.96)}
-absret = np.sqrt(fc["Proxy (r^2)"])                     # |return| in %
+absret = np.sqrt(fc["Proxy (r^2)"])           
 
 rows, outside = [], {}
 for label, (col, q) in models.items():
