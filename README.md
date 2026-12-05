@@ -33,13 +33,11 @@ last decimals; the files committed in `data/raw/` and `output/` are the ones use
 
 * Python **3.10 or newer** (developed and tested with Python 3.13)
 * Libraries (minimum versions in `requirements.txt`). Exact versions used for the final replication run
-  (macOS, installed automatically by `code/run_all.sh`): numpy 2.5.5, pandas 3.1.2, scipy 1.18.1,
+  : numpy 2.5.5, pandas 3.1.2, scipy 1.18.1,
   statsmodels 0.15.0, arch 9.0.0, matplotlib 3.11.2, yfinance 1.8.0
-  *(the S&P 500 data in `data/raw/` was downloaded with yfinance 1.7.0 on 3 December 2026)*
-* [Quarto](https://quarto.org/docs/get-started/) 1.4 or newer (only for the dashboard)
 
 You do **not** need to install the libraries by hand: `code/run_all.sh` creates a private environment (`.venv/`)
-and installs everything it needs there, so it cannot clash with other Python installations on your computer.
+and installs everything it needs there.
 
 ## 4. Step-by-step replication
 
