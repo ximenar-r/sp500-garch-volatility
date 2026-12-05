@@ -1,7 +1,7 @@
 # Conditional Volatility of the S&P 500: GARCH and GJR-GARCH
 
 **Author:** Ximena Rios Romero · ECON 5371 Econometric Forecasting, UTEP · Fall 2026
-**Dashboard:** https://ximenar-r.github.io/sp500-garch-volatility/ · **Repository:** https://github.com/ximenar-r/sp500-garch-volatility
+**Dashboard:** https://ximenar-r.github.io/sp500-garch-volatility/ 
 
 ## 1. What this project does
 
