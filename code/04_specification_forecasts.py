@@ -42,7 +42,6 @@ def out(filename):
     return os.path.join(OUT_DIR, base + SUFFIX + ext)
 
 
-# ---------------- settings you can change ----------------
 MEAN_MODEL = "AR"     # "AR" = AR(1) mean equation (main results), "Constant" = constant mean
 if "--mean" in sys.argv:   # choose from the command line: --mean AR  or  --mean Constant
     MEAN_MODEL = sys.argv[sys.argv.index("--mean") + 1]
@@ -70,7 +69,7 @@ if SELFTEST:
         x[t] = 0.04 - 0.06 * x[t-1] + e[t]
     r = pd.Series(x, index=pd.bdate_range("2019-01-02", periods=n), name="LogReturn")
 else:
-    r = load_clean()["ReturnPct"]          # returns in percent
+    r = load_clean()["ReturnPct"]          
 r.name = "LogReturn"
 print("Observations:", len(r), " from", r.index[0].date(), "to", r.index[-1].date())
 
@@ -257,7 +256,7 @@ def dm_test(l1, l2):
     """Diebold-Mariano test of equal loss: regress the loss differential on a constant with
     Newey-West (HAC) standard errors. Returns (mean difference, t-statistic, p-value)."""
     d = (l1 - l2).values
-    L = int(4 * (len(d) / 100) ** (2 / 9))                      # Newey-West lag rule
+    L = int(4 * (len(d) / 100) ** (2 / 9))                     
     res = sm.OLS(d, np.ones(len(d))).fit(cov_type="HAC", cov_kwds={"maxlags": L})
     return res.params[0], res.tvalues[0], res.pvalues[0]
 
@@ -280,7 +279,7 @@ dm_df.to_csv(out("dm_tests.csv"), index=False)
 
 # ---- Figure ----
 panels = [(None, None, "Full evaluation sample")]
-if len(fc.loc["2020-02-01":"2020-06-30"]) > 0:           # add the COVID zoom only if it is in the sample
+if len(fc.loc["2020-02-01":"2020-06-30"]) > 0:           
     panels.append(("2020-02-01", "2020-06-30", "Zoom: COVID-19 crash"))
 fig, axes = plt.subplots(len(panels), 1, figsize=(10, 4 * len(panels) + 0.5), squeeze=False)
 axes = axes[:, 0]
