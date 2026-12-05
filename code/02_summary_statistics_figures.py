@@ -8,7 +8,7 @@ Outputs : output/summary_statistics.csv         Table 1 (returns in decimal form
           output/sp500_price_and_returns.png    Figure 1: raw price (top) and log returns (bottom)
 """
 import matplotlib
-matplotlib.use("Agg")                  # draw to files; no pop-up windows
+matplotlib.use("Agg")                 
 import matplotlib.pyplot as plt
 import pandas as pd
 
@@ -17,8 +17,7 @@ from utils import OUT_DIR, ensure_dirs, load_clean
 ensure_dirs()
 data = load_clean()
 
-# ---- Table 1: describe() plus skewness and excess kurtosis (pandas kurtosis() is already
-#      excess kurtosis, i.e. a normal distribution gives 0) ----
+# ---- Table 1: describe() plus skewness and excess kurtosis ----
 summary = pd.DataFrame({"Raw Price": data["Price"].describe(),
                         "Log Return": data["LogReturn"].describe()})
 summary.loc["skew"] = [data["Price"].skew(), data["LogReturn"].skew()]
@@ -26,7 +25,7 @@ summary.loc["kurtosis"] = [data["Price"].kurtosis(), data["LogReturn"].kurtosis(
 summary.to_csv(OUT_DIR / "summary_statistics.csv")
 print(summary.round(4))
 
-# ---- Raw series figure (required by the guidelines) ----
+# ---- Raw series figure ----
 plt.figure(figsize=(10, 5))
 plt.plot(data.index, data["Price"], linewidth=1)
 plt.title("S&P 500 Index (^GSPC) Daily Closing Price, Jan 2006 - Sep 2026")
