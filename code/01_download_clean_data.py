@@ -25,7 +25,7 @@ raw.to_csv(RAW_FILE)
 # ---- Step 2: clean. Only the closing level is needed; drop missing days ----
 data = raw[["Close"]].rename(columns={"Close": "Price"}).dropna()
 
-# ---- Step 3: log return r_t = ln(P_t / P_{t-1}). Multiplying by 100 gives percent,
+# ---- Step 3: log return r_t = ln(P_t / P_{t-1}). Multiplying by 100 gives percent ----
 data["LogReturn"] = np.log(data["Price"] / data["Price"].shift(1))
 data = data.dropna()
 data["ReturnPct"] = data["LogReturn"] * 100
