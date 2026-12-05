@@ -31,7 +31,7 @@ last decimals; the files committed in `data/raw/` and `output/` are the ones use
 
 ## 3. Software requirements
 
-* Python **3.10 or newer** (developed and tested with Python 3.13) — https://www.python.org/downloads/
+* Python **3.10 or newer** (developed and tested with Python 3.13)
 * Libraries (minimum versions in `requirements.txt`). Exact versions used for the final replication run
   (macOS, installed automatically by `code/run_all.sh`): numpy 2.5.5, pandas 3.1.2, scipy 1.18.1,
   statsmodels 0.15.0, arch 9.0.0, matplotlib 3.11.2, yfinance 1.8.0
