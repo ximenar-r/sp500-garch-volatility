@@ -15,7 +15,6 @@ execute:
 
 ```{python}
 #| label: setup
-# Loads the results saved by the scripts in code/ (paths are relative to this dashboard/ folder).
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -28,7 +27,6 @@ CLEAN = ROOT / "data" / "clean" / "sp500_clean.csv"
 
 
 def table(df, **kw):
-    """Show a DataFrame as a clean Markdown table inside a dashboard card."""
     display(Markdown(df.to_markdown(**kw)))
 
 
