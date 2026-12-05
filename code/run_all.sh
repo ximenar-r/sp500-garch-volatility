@@ -9,7 +9,7 @@
 # analysis scripts in order. Needs Python 3.10+ and an internet connection for the first run.
 # Step 4 (rolling forecasts) takes roughly 10-30 minutes per run.
 set -euo pipefail
-cd "$(dirname "$0")/.."                      # always work from the repository root
+cd "$(dirname "$0")/.."                     
 
 PY="${PYTHON:-python3}"
 if ! "$PY" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)' 2>/dev/null; then
