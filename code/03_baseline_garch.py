@@ -18,7 +18,7 @@ from scipy import stats
 from utils import OUT_DIR, ensure_dirs, load_clean, param_table
 
 ensure_dirs()
-r = load_clean()["ReturnPct"]          # returns in percent, as `arch` works best on that scale
+r = load_clean()["ReturnPct"]         
 print("Observations:", len(r))
 
 # ---- GARCH(1,1): symmetric response to shocks ----
@@ -27,8 +27,8 @@ print(garch.summary())
 
 omega, alpha, beta = (garch.params[k] for k in ("omega", "alpha[1]", "beta[1]"))
 persistence = alpha + beta
-long_run_daily = np.sqrt(omega / (1 - persistence))            # long-run daily volatility (%)
-half_life = np.log(0.5) / np.log(persistence)                  # days for a shock to decay by half
+long_run_daily = np.sqrt(omega / (1 - persistence))           
+half_life = np.log(0.5) / np.log(persistence)                  
 print("\nalpha + beta (persistence):", round(persistence, 4))
 print("Long-run daily volatility (%):", round(long_run_daily, 4))
 print("Long-run annualized volatility (%):", round(long_run_daily * np.sqrt(252), 2))
@@ -38,7 +38,7 @@ print("Half-life of a volatility shock (days):", round(half_life, 1))
 next_abs = r.abs().shift(-1)
 after_down = next_abs[r < 0].dropna()
 after_up = next_abs[r > 0].dropna()
-t_stat, p_val = stats.ttest_ind(after_down, after_up, equal_var=False)   # Welch t-test
+t_stat, p_val = stats.ttest_ind(after_down, after_up, equal_var=False)   
 print("\nMean |return| the day after a DOWN day (%):", round(after_down.mean(), 4), "n =", len(after_down))
 print("Mean |return| the day after an UP day (%):  ", round(after_up.mean(), 4), "n =", len(after_up))
 print("Welch t-stat:", round(t_stat, 3), " p-value:", round(p_val, 4))
