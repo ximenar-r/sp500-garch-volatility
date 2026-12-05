@@ -54,15 +54,15 @@ each. At the end, every table and figure of the paper is in `output/`.
 
 The scripts can also be run one by one with the Python from `.venv/` (`.venv/bin/python code/<script>.py`):
 
-| Step | Script | What it produces | Paper item |
+| Step | Script | What it produces |
 |---|---|---|---|
-| 1 | `01_download_clean_data.py` | `data/raw/sp500_raw_download.csv`, `data/clean/sp500_clean.csv` | Data section |
-| 2 | `02_summary_statistics_figures.py` | `output/summary_statistics.csv`, `output/sp500_price_and_returns.png` | Table 1, Figure 1 |
-| 3 | `03_baseline_garch.py` | `output/garch11_estimates.csv`, `output/gjr_garch_estimates.csv`, `output/conditional_volatility.png` | Table 2, Figure 2 |
-| 4a | `04_specification_forecasts.py --mean Constant` | constant-mean version of the tables (no `_ar1` suffix) | Table 4 text (constant-mean p-values) |
-| 4b | `04_specification_forecasts.py --mean AR` | `*_ar1.csv`: Student-t estimates, Ljung–Box, AR(1) check, forecasts, losses, Diebold–Mariano tests, `forecast_volatility_ar1.png` | Tables 3, 4, 5, 6, Figure 4 |
-| 5 | `05_unit_root_tests.py` | `output/unit_root_tests.csv` | Appendix Table A1 |
-| 6 | `06_news_impact_and_intervals.py` | `output/news_impact_curves.png`, `output/interval_coverage.csv`, `output/interval_bands_covid.png` | Figure 3, Table 7, Figure 5 |
+| 1 | `01_download_clean_data.py` | `data/raw/sp500_raw_download.csv`, `data/clean/sp500_clean.csv` | 
+| 2 | `02_summary_statistics_figures.py` | `output/summary_statistics.csv`, `output/sp500_price_and_returns.png` | 
+| 3 | `03_baseline_garch.py` | `output/garch11_estimates.csv`, `output/gjr_garch_estimates.csv`, `output/conditional_volatility.png` | 
+| 4a | `04_specification_forecasts.py --mean Constant` | constant-mean version of the tables (no `_ar1` suffix) | 
+| 4b | `04_specification_forecasts.py --mean AR` | `*_ar1.csv`: Student-t estimates, Ljung–Box, AR(1) check, forecasts, losses, Diebold–Mariano tests, `forecast_volatility_ar1.png` | 
+| 5 | `05_unit_root_tests.py` | `output/unit_root_tests.csv` | 
+| 6 | `06_news_impact_and_intervals.py` | `output/news_impact_curves.png`, `output/interval_coverage.csv`, `output/interval_bands_covid.png` | 
 
 ## 5. Dashboard
 
