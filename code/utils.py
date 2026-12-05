@@ -3,7 +3,7 @@ utils.py -- shared settings and helper functions for the whole project.
 
 Purpose : keep file paths, the sample period and small helper functions in one place so
           that every script uses exactly the same definitions.
-Inputs  : none (imported by the other scripts in code/).
+Inputs  : none.
 Outputs : none.
 """
 from pathlib import Path
