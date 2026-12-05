@@ -64,9 +64,6 @@ The scripts can also be run one by one with the Python from `.venv/` (`.venv/bin
 | 5 | `05_unit_root_tests.py` | `output/unit_root_tests.csv` | Appendix Table A1 |
 | 6 | `06_news_impact_and_intervals.py` | `output/news_impact_curves.png`, `output/interval_coverage.csv`, `output/interval_bands_covid.png` | Figure 3, Table 7, Figure 5 |
 
-Step 4 can be checked quickly with `--selftest`, which runs on *simulated* data in a throw-away folder and never
-touches the real results. Step 6 needs the `_ar1` files from step 4b.
-
 ## 5. Dashboard
 
 The Quarto dashboard (`dashboard/index.qmd`) shows the raw and transformed series, the main estimation results
