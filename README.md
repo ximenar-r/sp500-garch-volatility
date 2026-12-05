@@ -55,7 +55,7 @@ each. At the end, every table and figure of the paper is in `output/`.
 The scripts can also be run one by one with the Python from `.venv/` (`.venv/bin/python code/<script>.py`):
 
 | Step | Script | What it produces |
-|---|---|---|---|
+|---|---|---|
 | 1 | `01_download_clean_data.py` | `data/raw/sp500_raw_download.csv`, `data/clean/sp500_clean.csv` | 
 | 2 | `02_summary_statistics_figures.py` | `output/summary_statistics.csv`, `output/sp500_price_and_returns.png` | 
 | 3 | `03_baseline_garch.py` | `output/garch11_estimates.csv`, `output/gjr_garch_estimates.csv`, `output/conditional_volatility.png` | 
